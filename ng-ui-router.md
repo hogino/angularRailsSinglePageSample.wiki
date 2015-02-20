@@ -1,5 +1,6 @@
 ng ui router
 ============
+https://github.com/angular-ui/ui-router
 
 ng-viewはmultiviewに対応していないので、ui routerを使用する。
 
