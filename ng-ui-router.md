@@ -22,3 +22,42 @@ resolve: {
     }]
 }
 ```
+
+* parent & child
+https://github.com/angular-ui/ui-router/wiki/Nested-States-%26-Nested-Views
+```
+$stateProvider
+  .state('contacts', {})
+  .state('contacts.list', {});
+
+angular.module('myApp', ['ui.router', 'ui.router.stateHelper'])
+  .config(function(stateHelperProvider){
+    stateHelperProvider.setNestedState({
+      name: 'root',
+      templateUrl: 'root.html',
+      children: [
+        {
+          name: 'contacts',
+          templateUrl: 'contacts.html',
+          children: [
+            {
+              name: 'list',
+              templateUrl: 'contacts.list.html'
+            }
+          ]
+        },
+        {
+          name: 'products',
+          templateUrl: 'products.html',
+          children: [
+            {
+              name: 'list',
+              templateUrl: 'products.list.html'
+            }
+          ]
+        }
+      ]
+    });
+  });
+
+```
